@@ -13,7 +13,9 @@ test('Both trips and all local links are present', () => {
 });
 test('GitHub Pages paths and weather script', () => {
   for (const [,url] of html.matchAll(/(?:src|href)="(\/[^"]*)"/g))
-    assert.ok(url.startsWith('/climbing/'),url);
+    assert.ok(!url.startsWith('/climbing/') && !url.startsWith('//'),url);
+  assert.equal(readFileSync('dist/CNAME','utf8').trim(),'perrytheclimber.cz');
+  assert.ok(html.includes('https://perrytheclimber.cz/vyjezdy/'));
   assert.match(html, /open-meteo|<script[^>]+src=/);
 });
 
@@ -28,7 +30,7 @@ test('Home page links to trips and includes the climbing and bio photos', () => 
     assert.ok(html.includes('id="' + id + '"'), id);
   }
   for (const name of ['skaly.webp','jarda.webp']) {
-    assert.ok(home.includes('src="/climbing/' + name + '"'), name);
+    assert.ok(home.includes('src="/' + name + '"'), name);
     assert.equal(readFileSync('dist/' + name).toString('ascii', 8, 12), 'WEBP');
   }
 });

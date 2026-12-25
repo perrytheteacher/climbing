@@ -1,6 +1,6 @@
 # Perry the Climber
 
-Osobní lezecký web v češtině. Pozvánky pro rok 2027 najdeš na [GitHub Pages](https://perrytheteacher.github.io/climbing/).
+Osobní lezecký web v češtině. Pozvánky pro rok 2027 najdeš na [GitHub Pages](https://perrytheclimber.cz/vyjezdy/).
 
 ## Vývoj
 
@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Otevři adresu s cestou `/climbing/`. Pro ověření spusť `npm run build`, `npm test` a `npm run preview`.
+Otevři adresu s cestou `/`. Pro ověření spusť `npm run build`, `npm test` a `npm run preview`.
 
 ## Úpravy obsahu
 
@@ -21,4 +21,4 @@ Otevři adresu s cestou `/climbing/`. Pro ověření spusť `npm run build`, `np
 - Při změně termínu uprav také zvýraznění dnů v `src/scripts/weather.js`.
 - Vzhled určuje `src/styles/site.css`.
 
-Výstupem sestavení je složka `dist/`. Kořenový `index.html` je původní verze pro GitHub Pages během přechodu. CI ověří sestavení a uloží výstup jako artefakt. Samo web nepublikuje.
+Výstupem sestavení je složka `dist/`. GitHub Pages publikuje soubory z kořene větve `main`. Při vydání zachovej `CNAME` a `.nojekyll`. CI ověří sestavení a uloží výstup jako artefakt. Samo web nepublikuje.

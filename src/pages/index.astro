@@ -16,6 +16,10 @@ section{padding:6vw}.pair{gap:4vw}article{padding:30px 0;border-top:1px solid #9
 @media(max-width:950px){header{flex-wrap:wrap;gap:12px}nav{flex-wrap:wrap;gap:10px 20px}.copy{padding:5vw}.links{gap:14px}}
 @media(max-width:720px){.hero,.pair,.bio{grid-template-columns:1fr}.hero .frame{grid-row:1;height:65svh;min-height:370px;max-height:114vw}.copy,section{padding:38px 6vw}.hero h1{font-size:16vw;margin:14px 0 20px}.bio .frame{height:110vw}.links{margin-top:22px}nav{font-size:13px}header{padding:15px 6vw}.brand{font-size:20px}.pair{gap:0}footer{font-size:12px}}
 </style>
+<link rel="canonical" href={Astro.url.href} />
+<script is:inline>
+  if (['#polsko','#rakousko','#vybaveni','#pocasi','#zajem','#pesky-polsko','#pesky-rakousko'].includes(location.hash)) location.replace('./vyjezdy/' + location.hash);
+</script>
 </head>
 <body id="domu">
 <header><a class="brand" href="#domu"><svg viewBox="0 0 42 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M2 28 17 4l8 13 5-8 10 19H2Z M11 14l6 3 5-5 M18 28l7-11"/></svg>Perry the Climber</a>
