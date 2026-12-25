@@ -1,0 +1,32 @@
+---
+import Header from '../components/Header.astro';
+import Poland from '../components/Poland.astro';
+import Austria from '../components/Austria.astro';
+import Equipment from '../components/Equipment.astro';
+import Weather from '../components/Weather.astro';
+import Join from '../components/Join.astro';
+import '../styles/site.css';
+---
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#192a23">
+<meta name="description" content="Pozvánka na lezecké výjezdy v roce 2027 do Sokolik a na Hohe Wand. Lezení, ferraty a pěší výlety.">
+<title>Lezecké výjezdy 2027 | Perry the Climber</title>
+<link rel="canonical" href={Astro.url.href} />
+</head>
+<body>
+  <Header />
+  <main id="obsah">
+    <Poland />
+    <Austria />
+    <Equipment />
+    <Weather />
+    <Join />
+  </main>
+  <footer><div class="wrap">Perry the Climber · <a href="#obsah">Zpět k výjezdům ↑</a></div></footer>
+  <script src="../scripts/weather.js"></script>
+</body>
+</html>
