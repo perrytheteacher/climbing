@@ -12,6 +12,7 @@ header,nav,.brand,.links,footer{display:flex;align-items:center;gap:24px}header,
 section{padding:6vw}.pair{gap:4vw}article{padding:30px 0;border-top:1px solid #9fa899}article a{display:inline-block;margin-top:22px;font-weight:700;border-bottom:1px solid}.bio{padding:0;grid-template-columns:40% 60%}.bio .frame{min-height:46vw}.bio img{object-position:50% 32%}.bio small,.hero small{color:#f2cb8d}.bio p+p{margin-top:18px}.social{margin-top:24px;color:#f2cb8d}footer{font-size:14px;flex-wrap:wrap;gap:12px 20px}
 @media(max-width:1150px){header{flex-wrap:wrap;gap:12px}nav{flex-wrap:wrap;gap:10px 20px}.copy{padding:5vw}.links{gap:14px}}
 @media(max-width:720px){.hero,.pair,.bio{grid-template-columns:1fr}.hero .frame{grid-row:1;height:65svh;min-height:370px;max-height:114vw}.copy,section{padding:38px 6vw}.hero h1{font-size:16vw;margin:14px 0 20px}.bio .frame{height:110vw}.links{margin-top:22px}nav{font-size:13px}header{padding:15px 6vw}.brand{font-size:20px}.pair{gap:0}footer{font-size:12px}}
+.slaneni{display:grid;grid-template-columns:auto 1fr;gap:clamp(22px,4vw,70px);align-items:center;margin:32px 0 42px;padding:clamp(24px,4vw,52px);background:#123a30;color:#fffaf0;border:0;border-radius:16px;scroll-margin-top:24px}.slaneni[hidden]{display:none}.slaneni small,.slaneni a{color:#f2cb8d}.slaneni p{max-width:62ch}.datum{padding-right:4vw;border-right:1px solid #ffffff40}.datum b{display:block;font-size:clamp(46px,6vw,92px);letter-spacing:-.06em;line-height:1.2;white-space:nowrap}.datum span{font-size:21px;font-weight:650}.odkazy{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:22px;font-size:15px}.odkazy a{margin:0}@media(max-width:720px){.slaneni{grid-template-columns:1fr}.datum{padding:0 0 14px;border:0;border-bottom:1px solid #ffffff40}.datum time{display:flex;align-items:baseline;gap:8px 14px;flex-wrap:wrap}.datum b{font-size:30px}.datum span{font-size:18px}.slaneni small{letter-spacing:.1em}}
 </style>
 <link rel="canonical" href="https://perrytheclimber.cz/"><script>if(['#polsko','#rakousko','#vybaveni','#pocasi','#zajem','#pesky-polsko','#pesky-rakousko'].includes(location.hash))location.replace('./vyjezdy/'+location.hash)</script><style>
   .instagram {display:inline-flex;align-items:center;gap:.45em;vertical-align:middle;color:inherit;font-weight:650;white-space:nowrap;text-decoration:none}
@@ -27,10 +28,25 @@ section{padding:6vw}.pair{gap:4vw}article{padding:30px 0;border-top:1px solid #9
 <div class="hero"><div class="copy"><small>Děčín &nbsp; / &nbsp; Labské pískovce</small>
 <h1>Perry<br><i>the</i> Climber</h1>
 <p>Jsem Jarda. Doma jsem na děčínském písku. Občas sbalím lano a vyrazím za žulou nebo vápencem. Přidáš se?</p>
-<div class="links"><a class="btn" href="#vyjezdy">Výjezdy 2027 &nbsp; ↓</a><a href="#o-mne">O mně &nbsp; ↘</a></div></div>
+<div class="links"><a class="btn" href="#vyjezdy">Akce a výjezdy &nbsp; ↓</a><a href="#o-mne">O mně &nbsp; ↘</a></div></div>
 <div class="frame"><img src="./skaly.webp" width="896" height="1195" alt="Jarda na laně mezi dvěma pískovcovými stěnami" fetchpriority="high"></div></div>
-<section id="vyjezdy"><small>Výjezdy &nbsp; / &nbsp; 2027</small><h2>Kam vyrazíme?</h2>
-<div class="pair" id="oblasti"><article><small>Polsko &nbsp; · &nbsp; 26.–27. března</small><h3>Rudawy a Sokoliki</h3><p>Velikonoce na žule. V pátek začneme v Sokolikách a v sobotu si podle počasí vybereme další sektor v Rudawách.</p><a href="./vyjezdy/#polsko">Podrobnosti výjezdu ↗</a></article>
+<section id="vyjezdy"><small>Akce a výjezdy</small><h2>Kam vyrazíme?</h2>
+<article id="posledni-slaneni" class="slaneni">
+  <div class="datum"><time datetime="2026-12-30T14:00:00+01:00"><small>Středa</small><b>30. 12.</b><span>2026 &nbsp;·&nbsp; 14:00</span></time></div>
+  <div><small>HK Sokol Bělá &nbsp; · &nbsp; Děčín-Bělá</small>
+    <h3>Poslední slanění</h3>
+    <p>Potkáme se ve dvě odpoledne u Bandasky v Bělé a společně slaníme na závěr roku. Budu rád, když se přidáte!</p>
+    <div class="odkazy"><a href="https://mapy.com/cs/turisticka?x=14.1707289&amp;y=50.8012456&amp;z=17&amp;source=coor&amp;id=14.1707289%2C50.8012456" target="_blank" rel="noopener">Místo srazu na Mapy.com ↗</a><a href="https://www.horosvaz.cz/skaly-skala-8822/" target="_blank" rel="noopener">Bandaska a Džbánek na ČHS ↗</a></div>
+  </div>
+</article>
+<script>
+if (Date.now() >= Date.parse('2026-12-31T00:00:00+01:00')) {
+  const invite = document.getElementById('posledni-slaneni');
+  invite.hidden = true;
+  if (location.hash === '#posledni-slaneni') location.replace('#vyjezdy');
+}
+</script>
+<div class="pair" id="oblasti"><article><small>Polsko &nbsp; · &nbsp; 26.–27. března 2027</small><h3>Rudawy a Sokoliki</h3><p>Velikonoce na žule. V pátek začneme v Sokolikách a v sobotu si podle počasí vybereme další sektor v Rudawách.</p><a href="./vyjezdy/#polsko">Podrobnosti výjezdu ↗</a></article>
 <article><small>Rakousko &nbsp; · &nbsp; léto 2027</small><h3>Hohe Wand</h3><p>Aspoň tři dny na vápenci. Kdo zrovna nepoleze, může vyrazit na ferratu nebo se projít po náhorní plošině.</p><a href="./vyjezdy/#rakousko">Podrobnosti výjezdu ↗</a></article></div></section>
 <section class="bio" id="o-mne"><div class="frame"><img src="./jarda.webp" width="729" height="1083" loading="lazy" alt="Jarda Peřka v modré helmě a růžovém tričku pod skálou"></div>
 <div class="copy"><small>O mně</small><h2>Jarda Peřka</h2><p>Na děčínském gymplu učím biologii, chemii a 3D modelování. Po škole mě často najdeš s lanem někde mezi věžemi.</p><p>Baví mě hledat cestu. Někdy prstem v průvodci, jindy špičkou lezečky po hraně, na kterou ze země vůbec nebylo vidět.</p><div class="social"><a href="https://www.instagram.com/tuyle/" class="instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram @tuyle (otevře se na nové kartě)">
