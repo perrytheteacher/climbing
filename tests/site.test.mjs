@@ -32,3 +32,12 @@ test('Home page links to trips and includes the climbing and bio photos', () => 
     assert.equal(readFileSync('dist/' + name).toString('ascii', 8, 12), 'WEBP');
   }
 });
+
+test('Instagram profile is linked in the bio and both footers', () => {
+  const home = readFileSync('dist/index.html', 'utf8');
+  const profile = 'href="https://www.instagram.com/tuyle/"';
+  assert.ok(home.split('id="o-mne"')[1].split('</section>')[0].includes(profile));
+  for (const page of [home, html]) {
+    assert.ok(page.split('<footer>')[1].split('</footer>')[0].includes(profile));
+  }
+});
