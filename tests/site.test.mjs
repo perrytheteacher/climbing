@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-const html = readFileSync('dist/index.html','utf8');
+const html = readFileSync('dist/vyjezdy/index.html','utf8');
 test('Both trips and all local links are present', () => {
   const anchors = [...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(anchors.length, new Set(anchors).size);
@@ -15,4 +15,20 @@ test('GitHub Pages paths and weather script', () => {
   for (const [,url] of html.matchAll(/(?:src|href)="(\/[^"]*)"/g))
     assert.ok(url.startsWith('/climbing/'),url);
   assert.match(html, /open-meteo|<script[^>]+src=/);
+});
+
+test('Home page links to trips and includes the climbing and bio photos', () => {
+  const home = readFileSync('dist/index.html', 'utf8');
+  assert.match(home, /Jarda Peřka/);
+  const ids = Array.from(home.matchAll(/\sid="([^"]+)"/g), m => m[1]);
+  assert.equal(ids.length, new Set(ids).size);
+  for (const [,id] of home.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(id), id);
+  for (const id of ['polsko','rakousko','vybaveni']) {
+    assert.ok(home.includes('href="./vyjezdy/#' + id + '"'), id);
+    assert.ok(html.includes('id="' + id + '"'), id);
+  }
+  for (const name of ['skaly.webp','jarda.webp']) {
+    assert.ok(home.includes('src="/climbing/' + name + '"'), name);
+    assert.equal(readFileSync('dist/' + name).toString('ascii', 8, 12), 'WEBP');
+  }
 });
