@@ -1,32 +1,33 @@
----
-import Header from '../components/Header.astro';
-import Poland from '../components/Poland.astro';
-import Austria from '../components/Austria.astro';
-import Equipment from '../components/Equipment.astro';
-import Weather from '../components/Weather.astro';
-import Join from '../components/Join.astro';
-import '../styles/site.css';
----
 <!doctype html>
 <html lang="cs">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#192a23">
-<meta name="description" content="Pozvánka na lezecké výjezdy v roce 2027 do Sokolik a na Hohe Wand. Lezení, ferraty a pěší výlety.">
-<title>Lezecké výjezdy 2027 | Perry the Climber</title>
-<link rel="canonical" href={Astro.url.href} />
+<title>Perry the Climber | Jarda Peřka</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f2e8;color:#173c32;font:17px/1.55 system-ui,sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}
+header,nav,.brand,.links,footer{display:flex;align-items:center;gap:24px}header,footer{padding:21px 6%;justify-content:space-between}nav{font-size:14px;font-weight:600}.brand{gap:10px;font-weight:850;letter-spacing:-.7px;font-size:21px}svg{width:43px}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.04;letter-spacing:-.055em}h1{font-size:clamp(52px,7.25vw,153px);line-height:.91;margin:25px 0 30px}h1 i{font:italic .81em Georgia;color:#f2cb8d}h2{font-size:clamp(40px,5vw,86px);margin:14px 0 26px}h3{font-size:clamp(28px,3vw,54px);margin:15px 0}p{max-width:48ch}small{font-size:12px;letter-spacing:.17em;font-weight:750;text-transform:uppercase}
+.hero,.bio,.pair{display:grid;grid-template-columns:1fr 1fr}.hero,.bio{background:#123a30;color:#fffaf0}.hero{position:relative;isolation:isolate;overflow:hidden}.hero:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 2% 92%,transparent 0 20px,#9ab79820 21px,transparent 22px 29px);transform:skewY(-18deg) scale(1.6);z-index:-1}
+.copy{padding:6vw;align-self:center}.hero img,.bio img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;position:absolute;inset:0}.frame{position:relative;min-height:min(56vw,850px)}.hero img{object-position:center 55%}.hero p,.bio p{color:#e2ebe2;font-size:clamp(17px,1.4vw,23px)}.links{margin-top:32px;font-size:15px;font-weight:700;flex-wrap:wrap}.btn{display:inline-block;background:#f2cb8d;color:#14352b;padding:15px 23px;border-radius:30px}
+section{padding:6vw}.pair{gap:4vw}article{padding:30px 0;border-top:1px solid #9fa899}article a{display:inline-block;margin-top:22px;font-weight:700;border-bottom:1px solid}.bio{padding:0;grid-template-columns:40% 60%}.bio .frame{min-height:46vw}.bio img{object-position:50% 32%}.bio small,.hero small{color:#f2cb8d}.bio p+p{margin-top:18px}footer{font-size:14px}
+@media(max-width:950px){header{flex-wrap:wrap;gap:12px}nav{flex-wrap:wrap;gap:10px 20px}.copy{padding:5vw}.links{gap:14px}}
+@media(max-width:720px){.hero,.pair,.bio{grid-template-columns:1fr}.hero .frame{grid-row:1;height:65svh;min-height:370px;max-height:114vw}.copy,section{padding:38px 6vw}.hero h1{font-size:16vw;margin:14px 0 20px}.bio .frame{height:110vw}.links{margin-top:22px}nav{font-size:13px}header{padding:15px 6vw}.brand{font-size:20px}.pair{gap:0}footer{font-size:12px}}
+</style>
 </head>
-<body>
-  <Header />
-  <main id="obsah">
-    <Poland />
-    <Austria />
-    <Equipment />
-    <Weather />
-    <Join />
-  </main>
-  <footer><div class="wrap">Perry the Climber · <a href="#obsah">Zpět k výjezdům ↑</a></div></footer>
-  <script src="../scripts/weather.js"></script>
-</body>
-</html>
+<body id="domu">
+<header><a class="brand" href="#domu"><svg viewBox="0 0 42 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M2 28 17 4l8 13 5-8 10 19H2Z M11 14l6 3 5-5 M18 28l7-11"/></svg>Perry the Climber</a>
+<nav aria-label="Hlavní navigace"><a href="#domu">Domů</a><a href="#vyjezdy">Výjezdy</a><a href="#oblasti">Lezecké oblasti</a><a href="./vyjezdy/#vybaveni">Metodika</a><a href="#denik">Deník</a><a href="#galerie">Galerie</a><a href="#o-mne">O mně</a></nav></header>
+<main>
+<div class="hero"><div class="copy"><small>Děčín &nbsp; / &nbsp; Labské pískovce</small>
+<h1>Perry<br><i>the</i> Climber</h1>
+<p>Jsem Jarda. Doma jsem na děčínském písku. Občas sbalím lano a vyrazím za žulou nebo vápencem. Přidáš se?</p>
+<div class="links"><a class="btn" href="#vyjezdy">Výjezdy 2027 &nbsp; ↓</a><a href="#o-mne">O mně &nbsp; ↘</a></div></div>
+<div class="frame"><img src={import.meta.env.BASE_URL.replace(/\/$/, "") + "/skaly.webp"} width="896" height="1195" alt="Jarda na laně mezi dvěma pískovcovými stěnami" fetchpriority="high"></div></div>
+<section id="vyjezdy"><small>Výjezdy &nbsp; / &nbsp; 2027</small><h2>Kam vyrazíme?</h2>
+<div class="pair" id="oblasti"><article><small>Polsko &nbsp; · &nbsp; 26.–27. března</small><h3>Rudawy a Sokoliki</h3><p>Velikonoce na žule. V pátek začneme v Sokolikách a v sobotu si podle počasí vybereme další sektor v Rudawách.</p><a href="./vyjezdy/#polsko">Podrobnosti výjezdu ↗</a></article>
+<article><small>Rakousko &nbsp; · &nbsp; léto 2027</small><h3>Hohe Wand</h3><p>Aspoň tři dny na vápenci. Kdo zrovna nepoleze, může vyrazit na ferratu nebo se projít po náhorní plošině.</p><a href="./vyjezdy/#rakousko">Podrobnosti výjezdu ↗</a></article></div></section>
+<section class="bio" id="o-mne"><div class="frame"><img src={import.meta.env.BASE_URL.replace(/\/$/, "") + "/jarda.webp"} width="729" height="1083" loading="lazy" alt="Jarda Peřka v modré helmě a růžovém tričku pod skálou"></div>
+<div class="copy"><small>O mně</small><h2>Jarda Peřka</h2><p>Na děčínském gymplu učím biologii, chemii a 3D modelování. Po škole mě často najdeš s lanem někde mezi věžemi.</p><p>Baví mě hledat cestu. Někdy prstem v průvodci, jindy špičkou lezečky po hraně, na kterou ze země vůbec nebylo vidět.</p></div></section>
+<section id="denik"><small>Deník &nbsp; / &nbsp; 2026</small><h2>První rok na laně</h2><p>Začínal jsem na trojkách. Na jaře jsem se už pouštěl do cest za 5a a 5b. V září jsme trénovali prusíkování. Nahoru to šlo, ale jakmile jsem prusík zatížil celou vahou, pořádně se zakousl. Nejvíc práce mi dalo zase ho povolit.</p>
+<div id="galerie"><h3 style="margin-top:42px">Galerie</h3><div class="pair"><a href="#domu"><img src={import.meta.env.BASE_URL.replace(/\/$/, "") + "/skaly.webp"} alt="Mezi věžemi" loading="lazy" style="width:100%;height:42vw;object-fit:cover"></a><a href="#o-mne"><img src={import.meta.env.BASE_URL.replace(/\/$/, "") + "/jarda.webp"} alt="Pod stěnou" loading="lazy" style="width:100%;height:42vw;object-fit:cover;object-position:50% 32%"></a></div></div></section>
+</main><footer>Perry the Climber · Děčín<a href="#domu">Nahoru ↑</a></footer></body></html>
