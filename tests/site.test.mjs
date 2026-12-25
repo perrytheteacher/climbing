@@ -43,3 +43,10 @@ test('Instagram profile is linked in the bio and both footers', () => {
     assert.ok(page.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1].includes(profile));
   }
 });
+
+test('Challenge is reachable from home and trips and preserves the printable map', () => {
+  const challenge = readFileSync('dist/vylez-cesko/index.html','utf8');
+  for (const page of [html,readFileSync('dist/index.html','utf8')]) assert.ok(page.includes('/vylez-cesko/'));
+  for (const item of ['screenMap','screenPraha','printBtn','importFile','exportBtn','vylezCeskoChallengeV1']) assert.ok(challenge.includes(item),item);
+  assert.equal((challenge.match(/\['[^']+','[^']+','(?:lano|oboji|boulder)',/g)||[]).length,61);
+});
