@@ -38,6 +38,6 @@ test('Instagram profile is linked in the bio and both footers', () => {
   const profile = 'href="https://www.instagram.com/tuyle/"';
   assert.ok(home.split('id="o-mne"')[1].split('</section>')[0].includes(profile));
   for (const page of [home, html]) {
-    assert.ok(page.split('<footer>')[1].split('</footer>')[0].includes(profile));
+    assert.ok(page.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1].includes(profile));
   }
 });
