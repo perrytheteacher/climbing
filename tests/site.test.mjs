@@ -50,3 +50,12 @@ test('Challenge is reachable from home and trips and preserves the printable map
   for (const item of ['screenMap','screenPraha','printBtn','importFile','exportBtn','vylezCeskoChallengeV1']) assert.ok(challenge.includes(item),item);
   assert.equal((challenge.match(/\['[^']+','[^']+','(?:lano|oboji|boulder)',/g)||[]).length,61);
 });
+
+test('Diary links 40 rocks to both ČHS and Mapy.com', () => {
+  const page = readFileSync('dist/denik/index.html','utf8');
+  assert.ok(readFileSync('dist/index.html','utf8').includes('./denik/'));
+  assert.equal(new Set(page.match(/skaly-skala-\d+/g)).size,40);
+  assert.equal(new Set(page.match(/https:\/\/mapy\.com\/cs\/turisticka[^"]+/g)).size,40);
+  assert.equal(new Set(page.match(/datetime="2026-[0-9-]+"/g)).size,27);
+  assert.ok(page.includes('92:54:46'));
+});
