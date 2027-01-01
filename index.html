@@ -22,10 +22,16 @@ section{padding:6vw}.pair{gap:4vw}#oblasti{grid-template-columns:repeat(3,minmax
 </style>
 
 <style>.diary-preview{margin:32px 0 42px;padding:0 clamp(24px,4vw,52px);background:#123a30;border-radius:16px;color:#fffaf0}.diary-preview .diary-row{grid-template-columns:minmax(205px,24%) minmax(0,1fr);margin:0;padding:clamp(24px,3vw,44px) 0;background:transparent;border-radius:0}.diary-preview .diary-row+.diary-row{border-top:1px solid #ffffff36}.diary-preview .datum{padding-right:clamp(18px,3vw,48px)}.diary-preview .datum b{font-size:clamp(43px,5vw,85px)}.diary-copy{min-width:0}.diary-copy h3{margin:12px 0;overflow-wrap:anywhere}.diary-copy p{max-width:62ch}.diary-preview .odkazy{margin-top:16px}.diary-preview a:focus-visible{outline:2px solid #f2cb8d;outline-offset:5px}@media(max-width:720px){.diary-preview .diary-row{grid-template-columns:1fr;gap:14px}.diary-preview .datum{padding:0 0 12px}.diary-preview .datum b{font-size:30px}.diary-preview .datum span{font-size:18px}.diary-copy h3{font-size:clamp(24px,6vw,36px)}.diary-preview .odkazy{margin-top:12px}}</style>
+<style>
+header nav{flex-wrap:wrap}
+header nav .nav-registration{display:inline-flex;align-items:center;white-space:nowrap;background:#f2cb8d;color:#14352b;border-radius:30px;padding:8px 14px;font-weight:750}
+header nav .nav-registration:hover{background:#f8dfaf;text-decoration:none}
+@media(max-width:1350px){header{flex-wrap:wrap;gap:12px}header nav{gap:10px 20px}}
+</style>
 </head>
 <body id="domu">
 <header><a class="brand" href="#domu"><svg viewBox="0 0 42 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M2 28 17 4l8 13 5-8 10 19H2Z M11 14l6 3 5-5 M18 28l7-11"/></svg>Perry the Climber</a>
-<nav aria-label="Hlavní navigace"><a href="#domu">Domů</a><a href="#vyjezdy">Výjezdy</a><a href="./vylez-cesko/">Vylez Česko</a><a href="#oblasti">Lezecké oblasti</a><a href="./vyjezdy/#vybaveni">Metodika</a><a href="./denik/">Deník</a><a href="#galerie">Galerie</a><a href="#o-mne">O mně</a></nav></header>
+<nav aria-label="Hlavní navigace"><a href="#domu">Domů</a><a href="#vyjezdy">Výjezdy</a><a href="./vylez-cesko/">Vylez Česko</a><a href="#oblasti">Lezecké oblasti</a><a href="./vyjezdy/#vybaveni">Metodika</a><a href="./denik/">Deník</a><a href="#galerie">Galerie</a><a href="#o-mne">O mně</a><a class="nav-registration" href="./vyjezdy/#zajem">Přihlásit se na výjezd ↗</a></nav></header>
 <main>
 <div class="hero"><div class="copy"><small>Děčín &nbsp; / &nbsp; Labské pískovce</small>
 <h1>Perry<br><i>the</i> Climber</h1>
