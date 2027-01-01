@@ -228,6 +228,7 @@ footer a {color:inherit}
 .join .registration p.reg-privacy{font-size:.88rem;max-width:none;color:var(--muted);margin:0;line-height:1.55}
 .reg-actions{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}
 .reg-actions button{font:inherit;font-weight:750;cursor:pointer;border:0}
+.reg-actions .reg-whatsapp{background:#167545;color:#fff}.reg-actions .reg-whatsapp:hover{background:#105c35}
 .reg-actions .reg-copy{padding:.52rem .9rem;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--accent)}
 .reg-actions [hidden],.reg-status[hidden]{display:none}
 .join .registration .reg-status{font-size:.9rem;color:var(--accent);margin:0;max-width:none}
@@ -430,7 +431,7 @@ footer a {color:inherit}
     <h3>Přihláška na výjezd</h3>
     <div class="registration-grid">
       <label class="reg-field"><span>Jméno a příjmení <span class="reg-required" aria-label="povinné">*</span></span><input type="text" name="jmeno" required autocomplete="name" maxlength="100" placeholder="Jméno a příjmení"></label>
-      <label class="reg-field">Kontaktní e-mail (nepovinné)<input type="email" name="email" autocomplete="email" maxlength="150" placeholder="Pokud se liší od odesílatele"></label>
+      <label class="reg-field">Kontaktní e-mail (nepovinné)<input type="email" name="email" autocomplete="email" maxlength="150" placeholder="Pokud chceš uvést e-mail pro odpověď"></label>
     </div>
     <fieldset class="reg-fieldset">
       <legend>Kam se chceš přidat? <span class="reg-required" aria-label="povinné">*</span></legend>
@@ -446,8 +447,8 @@ footer a {color:inherit}
     </div>
     <label class="reg-field">Preferované termíny (nepovinné)<input type="text" name="termin" maxlength="150" placeholder="Např. jarní víkendy nebo týden v červenci"></label>
     <label class="reg-field">Co tě láká nebo další poznámky (nepovinné)<textarea name="poznamka" rows="4" maxlength="1000" placeholder="Lezení, ferraty, turistika, místo v autě…"></textarea></label>
-    <p class="reg-privacy">Údaje slouží pouze k domluvě výjezdů. Formulář nic neukládá na webový server. Po kliknutí se připraví e-mail ve tvé poštovní aplikaci, kde ho ještě zkontroluješ a odešleš.</p>
-    <div class="reg-actions"><button class="button reg-submit" type="submit">Připravit přihlášku do e-mailu ↗</button><button type="button" class="reg-copy" id="reg-copy" hidden>Zkopírovat přihlášku</button></div>
+    <p class="reg-privacy">Údaje slouží pouze k domluvě výjezdů. Formulář nic neukládá na webový server. Vyber si e-mail nebo WhatsApp. Vyplněné údaje se předají zvolené aplikaci, kde zprávu ještě zkontroluješ a sám/sama odešleš.</p>
+    <div class="reg-actions"><button class="button reg-submit" type="submit" name="kanal" value="email">Odeslat e-mailem ↗</button><button class="button reg-whatsapp" type="submit" name="kanal" value="whatsapp" hidden>Odeslat přes WhatsApp ↗</button><button type="button" class="reg-copy" id="reg-copy" hidden>Zkopírovat přihlášku</button></div>
     <p id="reg-status" class="reg-status" role="status" hidden></p>
     <noscript><p class="reg-privacy">Pokud tvoje poštovní aplikace nepřevezme formulář, napiš <a href="mailto:jperka@dotmail.com?subject=P%C5%99ihl%C3%A1%C5%A1ka%20na%20lezeck%C3%BD%20v%C3%BDjezd">e-mail s přihláškou</a> ručně.</p></noscript>
   </form>
@@ -470,24 +471,32 @@ footer a {color:inherit}
  const form=document.getElementById('trip-registration');if(!form)return;
  const tripOptions=[...form.querySelectorAll('input[name="vyjezd"]')];
  const status=document.getElementById('reg-status'),copyButton=document.getElementById('reg-copy');
+ const whatsappButton=form.querySelector('button[value="whatsapp"]');
+ whatsappButton.hidden=false;
  let lastBody='';
  function validateTrips(){tripOptions[0].setCustomValidity(tripOptions.some(x=>x.checked)?'':'Vyber alespoň jeden výjezd.');}
  for(const option of tripOptions)option.addEventListener('change',validateTrips);
  validateTrips();
  form.addEventListener('submit',event=>{
   event.preventDefault();validateTrips();if(!form.reportValidity())return;
+  const whatsapp=event.submitter===whatsappButton;
   const data=new FormData(form),trips=data.getAll('vyjezd');
   const get=key=>String(data.get(key)||'').trim();
   const subject='Přihláška na lezecký výjezd 2027 – '+get('jmeno');
-  lastBody=['Ahoj Jardo!','Rád/a bych se přidal/a na lezecký výjezd.','','Jméno: '+get('jmeno'),'Kontaktní e-mail: '+(get('email')||'e-mail odesílatele'),'Výjezdy: '+trips.join('; '),'Počet osob: '+get('pocet'),'Doprava: '+get('doprava'),'Preferované termíny: '+(get('termin')||'—'),'Poznámky: '+(get('poznamka')||'—')].join('\n');
-  status.textContent='Přihláška je připravená. Zkontroluj e-mail ve své poštovní aplikaci a odešli ho. Pokud se aplikace neotevřela, můžeš zkopírovat obsah přihlášky.';
+  lastBody=['Ahoj Jardo!','Rád/a bych se přidal/a na lezecký výjezd.','','Jméno: '+get('jmeno'),'Kontaktní e-mail: '+(get('email')||(whatsapp?'neuveden':'e-mail odesílatele')),'Výjezdy: '+trips.join('; '),'Počet osob: '+get('pocet'),'Doprava: '+get('doprava'),'Preferované termíny: '+(get('termin')||'—'),'Poznámky: '+(get('poznamka')||'—')].join('\n');
   status.hidden=false;copyButton.hidden=false;
-  window.location.href='mailto:jperka@dotmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lastBody);
+  if(whatsapp){
+   status.textContent='Přihláška je připravená. Otevři WhatsApp, zkontroluj zprávu a odešli ji. Pokud se WhatsApp neotevřel, můžeš zkopírovat obsah přihlášky.';
+   window.open('https://wa.me/420724995336?text='+encodeURIComponent(lastBody),'_blank','noopener,noreferrer');
+  }else{
+   status.textContent='Přihláška je připravená. Zkontroluj e-mail ve své poštovní aplikaci a odešli ho. Pokud se aplikace neotevřela, můžeš zkopírovat obsah přihlášky.';
+   window.location.href='mailto:jperka@dotmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lastBody);
+  }
  });
  copyButton.addEventListener('click',async()=>{
   if(!lastBody)return;
-  try {await navigator.clipboard.writeText(lastBody);status.textContent='Obsah přihlášky je zkopírován. Vlož jej do e-mailu pro jperka@dotmail.com a odešli.';}
-  catch(_){status.textContent='Kopírování není dostupné. Vyplněnou přihlášku lze odeslat poštovní aplikací.';}
+  try {await navigator.clipboard.writeText(lastBody);status.textContent='Obsah přihlášky je zkopírován. Vlož jej do WhatsAppu nebo e-mailu pro Jardu a odešli.';}
+  catch(_){status.textContent='Kopírování není dostupné. Přihlášku můžeš připravit znovu pomocí tlačítek pro e-mail nebo WhatsApp.';}
  });
 })();
 </script>
