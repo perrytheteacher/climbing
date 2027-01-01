@@ -187,6 +187,28 @@ footer a {color:inherit}
   .instagram:hover,.instagram:focus-visible {text-decoration:underline;text-underline-offset:4px}
 </style>
 
+<style>
+.trip-banner{padding:0 0 1.65rem}
+.trip-banner-picture{position:relative;overflow:hidden;border-radius:var(--radius);isolation:isolate;background:#304139}
+.trip-banner-picture img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover}
+.trip-banner-picture::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(0deg,#101b16e8,transparent);pointer-events:none}
+.trip-banner-title{position:absolute;bottom:0;left:0;right:0;padding:clamp(.65rem,2.4vw,2rem);z-index:1}
+.trip-banner-title .eyebrow{color:var(--lime);margin:0 0 .45rem;font-size:clamp(.7rem,1.3vw,.9rem)}
+.trip-banner-title h1{font-size:clamp(2rem,4.7vw,4.1rem);line-height:1.04;letter-spacing:-.04em;color:#fffdfa;text-wrap:balance}
+.trip-banner-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem;margin:1.15rem 0}
+.trip-banner-intro{max-width:76ch;margin:1.15rem auto 0;color:#e3eae4;text-align:center;font-size:1.02rem;line-height:1.55}
+.trip-banner-credit{margin:.65rem 0 0;font-size:.73rem;color:#c2d0c4;text-align:right}
+@media(max-width:600px){
+  .trip-banner-picture{border-radius:12px}
+  .trip-banner-picture::after{display:none}
+  .trip-banner-title{position:static;padding:.8rem .1rem 0;background:var(--pine)}
+  .trip-banner-title h1{font-size:clamp(1.8rem,7vw,2.5rem)}
+  .trip-banner-actions{display:grid;grid-template-columns:1fr;gap:.45rem;margin-top:.85rem}
+  .trip-banner-actions .button{justify-content:center}
+  .trip-banner-intro{text-align:left;font-size:.98rem}
+  .trip-banner-credit{text-align:left}
+}
+</style>
 </head>
 <body>
   <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -195,16 +217,19 @@ footer a {color:inherit}
     <a class="mark" href="../"><svg width="42" height="32" viewBox="0 0 42 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M2 28 17 4l8 13 5-8 10 19H2Z M11 14l6 3 5-5 M18 28l7-11"/></svg>Perry the Climber</a>
     <nav aria-label="Obsah pozvánky"><a href="#bielatal">Bielatal</a><a href="#polsko">Polsko</a><a href="#rakousko">Hohe Wand</a><a href="#vybaveni">Vybavení</a><a href="#pocasi">Počasí</a><a href="../vylez-cesko/">Vylez Česko</a><a href="#zajem">Mám zájem</a></nav>
   </div>
-  <div class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow">Lezecké výjezdy 2027</p>
-      <h1>Od pískovce<br>k vápenci</h1>
-      <p>Ahoj všichni, rád bych vám nabídl několik výjezdů na skály v roce 2027. Na jaře jednodenní rozlezení v Bielatalu, o Velikonocích na dva dny do Sokolik a Rudaw, v létě aspoň na tři dny na Hohe Wand. Budu rád, pokud vám to vyjde a budete se moct přidat. Klidně vezměte i rodinu. Ve všech oblastech se dá vyrazit na procházku nebo delší túru a po lezení se můžeme zase sejít.</p>
-      <div class="actions"><a class="button" href="#bielatal">Rozlezení v Bielatalu</a><a class="button" href="#polsko">Velikonoce v Polsku</a><a class="button" href="#rakousko">Léto na Hohe Wand</a></div>
+  <div class="wrap trip-banner">
+    <div class="trip-banner-picture">
+      <img src="../vyjezdy-banner-2027.png" alt="Ilustrační panorama pískovcových věží, žulových skal a vápencové stěny" width="2172" height="724" fetchpriority="high">
+      <div class="trip-banner-title"><p class="eyebrow">Lezecké výjezdy 2027</p><h1>Od pískovce k vápenci</h1></div>
     </div>
-    <img src="https://upload.wikimedia.org/wikipedia/commons/5/5d/Hohe_Wand_bei_Stollhof_01.jpg" alt="Vápencové stěny Hohe Wand nad Stollhofem" width="1600" height="1060" fetchpriority="high">
+    <div class="trip-banner-actions" aria-label="Plánované výjezdy">
+      <a class="button" href="#bielatal">Rozlezení v Bielatalu</a>
+      <a class="button" href="#polsko">Velikonoce v Polsku</a>
+      <a class="button" href="#rakousko">Léto na Hohe Wand</a>
+    </div>
+    <p class="trip-banner-intro">Ahoj všichni, rád bych vám nabídl několik výjezdů na skály v roce 2027. Na jaře jednodenní rozlezení v Bielatalu, o Velikonocích dva dny v Sokolikách a Rudawách a v létě alespoň tři dny na Hohe Wand. Budu rád, pokud se přidáte. Klidně vezměte i rodinu – ve všech oblastech se dá vyrazit na procházku nebo delší túru a po lezení se zase sejít.</p>
+    <p class="trip-banner-credit">Ilustrační panorama vytvořené pomocí AI.</p>
   </div>
-  <div class="hero-credit"><div class="wrap">Hohe Wand od Stollhofu · <a href="https://commons.wikimedia.org/wiki/File:Hohe_Wand_bei_Stollhof_01.jpg">Doronenko</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></div></div>
 </header>
 
   <main id="obsah">
