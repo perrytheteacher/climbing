@@ -209,6 +209,31 @@ footer a {color:inherit}
   .trip-banner-credit{text-align:left}
 }
 </style>
+<style>
+.registration{margin:2rem 0 1.5rem;max-width:860px;background:var(--paper);color:var(--ink);border-radius:var(--radius);padding:clamp(1.15rem,3.8vw,2.4rem);display:grid;gap:1.15rem}
+.registration h3{font-size:clamp(1.35rem,3vw,1.9rem);line-height:1.2}
+.registration-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.reg-field{display:flex;flex-direction:column;gap:.45rem;min-width:0;font-weight:650;font-size:.95rem}
+.reg-field input,.reg-field select,.reg-field textarea{font:inherit;font-weight:400;color:var(--ink);width:100%;min-width:0;background:#fff;border:1px solid #aeb9af;padding:.7rem .8rem;border-radius:8px;line-height:1.45}
+.reg-field textarea{resize:vertical;min-height:110px}
+.reg-field input:focus-visible,.reg-field select:focus-visible,.reg-field textarea:focus-visible,.reg-trip-options input:focus-visible,.reg-actions button:focus-visible{outline:3px solid #a96128;outline-offset:3px}
+.reg-fieldset{border:0;margin:0;padding:0;min-width:0}
+.reg-fieldset legend{font-weight:750;margin:0 0 .65rem}
+.reg-required{color:#8e4a30}
+.reg-trip-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.reg-trip-options label{display:flex;align-items:flex-start;gap:.6rem;padding:.8rem;border:1px solid var(--line);border-radius:9px;cursor:pointer;background:#f8f8f1;min-width:0}
+.reg-trip-options label:has(input:checked){background:#edf4dd;border-color:var(--accent)}
+.reg-trip-options input{flex:none;margin:.18em 0 0;width:1.1rem;height:1.1rem;accent-color:var(--accent)}
+.reg-trip-options small{display:block;color:var(--muted);font-size:.82rem;line-height:1.35}
+.join .registration p.reg-privacy{font-size:.88rem;max-width:none;color:var(--muted);margin:0;line-height:1.55}
+.reg-actions{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}
+.reg-actions button{font:inherit;font-weight:750;cursor:pointer;border:0}
+.reg-actions .reg-copy{padding:.52rem .9rem;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--accent)}
+.reg-actions [hidden],.reg-status[hidden]{display:none}
+.join .registration .reg-status{font-size:.9rem;color:var(--accent);margin:0;max-width:none}
+.join .registration a{color:var(--accent)}
+@media(max-width:650px){.registration-grid,.reg-trip-options{grid-template-columns:1fr}.reg-actions button{width:100%;justify-content:center}}
+</style>
 </head>
 <body>
   <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -400,8 +425,32 @@ footer a {color:inherit}
     <section id="zajem" class="section join"><div class="wrap">
   <p class="eyebrow">Domluva v oddílu</p>
   <h2>Kdo se přidá?</h2>
-  <p>Pokud vás některý z výjezdů láká a termín by vám mohl vyjít, budu rád, když se ozvete do oddílové skupiny. Napište, jestli byste se přidali do Bielatalu, Polska nebo na Hohe Wand. Klidně rovnou připište, kdo by jel s vámi.</p>
-  <ul><li>U Bielatalu připište, které jarní víkendy vám vyhovují; rozhodne počasí.</li><li>U Hohe Wand připište, které dny v červenci nebo srpnu vám sedí a jestli vás láká lezení, ferraty nebo turistika.</li><li>Pokud nabízíte nebo potřebujete místo v autě, připište to. Ubytování si na vícedenní výjezdy řeší každý sám.</li></ul>
+  <p>Pokud vás některý z výjezdů láká, dejte mi vědět prostřednictvím přihlášky. U Bielatalu a Hohe Wand připište, které termíny by vám vyhovovaly. Ubytování na vícedenní výjezdy si každý řeší sám.</p>
+  <form class="registration" id="trip-registration" action="mailto:jperka@dotmail.com" method="post" enctype="text/plain">
+    <h3>Přihláška na výjezd</h3>
+    <div class="registration-grid">
+      <label class="reg-field"><span>Jméno a příjmení <span class="reg-required" aria-label="povinné">*</span></span><input type="text" name="jmeno" required autocomplete="name" maxlength="100" placeholder="Jméno a příjmení"></label>
+      <label class="reg-field">Kontaktní e-mail (nepovinné)<input type="email" name="email" autocomplete="email" maxlength="150" placeholder="Pokud se liší od odesílatele"></label>
+    </div>
+    <fieldset class="reg-fieldset">
+      <legend>Kam se chceš přidat? <span class="reg-required" aria-label="povinné">*</span></legend>
+      <div class="reg-trip-options">
+        <label><input type="checkbox" name="vyjezd" value="Bielatal – jarní rozlezení"><span><strong>Bielatal</strong><small>Jarní rozlezení</small></span></label>
+        <label><input type="checkbox" name="vyjezd" value="Rudawy a Sokoliki – 26.–27. 3. 2027"><span><strong>Rudawy a Sokoliki</strong><small>26.–27. března 2027</small></span></label>
+        <label><input type="checkbox" name="vyjezd" value="Hohe Wand – léto 2027"><span><strong>Hohe Wand</strong><small>Červenec / srpen</small></span></label>
+      </div>
+    </fieldset>
+    <div class="registration-grid">
+      <label class="reg-field"><span>Počet osob včetně tebe <span class="reg-required" aria-label="povinné">*</span></span><input type="number" name="pocet" min="1" max="99" step="1" value="1" required></label>
+      <label class="reg-field">Doprava<select name="doprava"><option>Domluvíme se později</option><option>Jedu vlastním autem</option><option>Mohu nabídnout místo v autě</option><option>Potřebuji místo v autě</option></select></label>
+    </div>
+    <label class="reg-field">Preferované termíny (nepovinné)<input type="text" name="termin" maxlength="150" placeholder="Např. jarní víkendy nebo týden v červenci"></label>
+    <label class="reg-field">Co tě láká nebo další poznámky (nepovinné)<textarea name="poznamka" rows="4" maxlength="1000" placeholder="Lezení, ferraty, turistika, místo v autě…"></textarea></label>
+    <p class="reg-privacy">Údaje slouží pouze k domluvě výjezdů. Formulář nic neukládá na webový server. Po kliknutí se připraví e-mail ve tvé poštovní aplikaci, kde ho ještě zkontroluješ a odešleš.</p>
+    <div class="reg-actions"><button class="button reg-submit" type="submit">Připravit přihlášku do e-mailu ↗</button><button type="button" class="reg-copy" id="reg-copy" hidden>Zkopírovat přihlášku</button></div>
+    <p id="reg-status" class="reg-status" role="status" hidden></p>
+    <noscript><p class="reg-privacy">Pokud tvoje poštovní aplikace nepřevezme formulář, napiš <a href="mailto:jperka@dotmail.com?subject=P%C5%99ihl%C3%A1%C5%A1ka%20na%20lezeck%C3%BD%20v%C3%BDjezd">e-mail s přihláškou</a> ručně.</p></noscript>
+  </form>
   <p>Jarda</p>
 </div></section>
 
@@ -416,5 +465,31 @@ footer a {color:inherit}
 </a>
  · <a href="#obsah">Zpět k výjezdům ↑</a></div></footer>
   <script src="../weather.js"></script>
+<script>
+(function(){
+ const form=document.getElementById('trip-registration');if(!form)return;
+ const tripOptions=[...form.querySelectorAll('input[name="vyjezd"]')];
+ const status=document.getElementById('reg-status'),copyButton=document.getElementById('reg-copy');
+ let lastBody='';
+ function validateTrips(){tripOptions[0].setCustomValidity(tripOptions.some(x=>x.checked)?'':'Vyber alespoň jeden výjezd.');}
+ for(const option of tripOptions)option.addEventListener('change',validateTrips);
+ validateTrips();
+ form.addEventListener('submit',event=>{
+  event.preventDefault();validateTrips();if(!form.reportValidity())return;
+  const data=new FormData(form),trips=data.getAll('vyjezd');
+  const get=key=>String(data.get(key)||'').trim();
+  const subject='Přihláška na lezecký výjezd 2027 – '+get('jmeno');
+  lastBody=['Ahoj Jardo!','Rád/a bych se přidal/a na lezecký výjezd.','','Jméno: '+get('jmeno'),'Kontaktní e-mail: '+(get('email')||'e-mail odesílatele'),'Výjezdy: '+trips.join('; '),'Počet osob: '+get('pocet'),'Doprava: '+get('doprava'),'Preferované termíny: '+(get('termin')||'—'),'Poznámky: '+(get('poznamka')||'—')].join('\n');
+  status.textContent='Přihláška je připravená. Zkontroluj e-mail ve své poštovní aplikaci a odešli ho. Pokud se aplikace neotevřela, můžeš zkopírovat obsah přihlášky.';
+  status.hidden=false;copyButton.hidden=false;
+  window.location.href='mailto:jperka@dotmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lastBody);
+ });
+ copyButton.addEventListener('click',async()=>{
+  if(!lastBody)return;
+  try {await navigator.clipboard.writeText(lastBody);status.textContent='Obsah přihlášky je zkopírován. Vlož jej do e-mailu pro jperka@dotmail.com a odešli.';}
+  catch(_){status.textContent='Kopírování není dostupné. Vyplněnou přihlášku lze odeslat poštovní aplikací.';}
+ });
+})();
+</script>
 </body>
 </html>
