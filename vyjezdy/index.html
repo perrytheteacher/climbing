@@ -235,6 +235,25 @@ footer a {color:inherit}
 .join .registration a{color:var(--accent)}
 @media(max-width:650px){.registration-grid,.reg-trip-options{grid-template-columns:1fr}.reg-actions button{width:100%;justify-content:center}}
 </style>
+<style>
+/* Distinct visual chapters for the three destinations. */
+.trip-section{--trip-bg:#f5f1e7;--trip-dark:#564337;--trip-accent:#edc38e;--trip-edge:#ae794a}
+#polsko.trip-section{--trip-bg:#edf0ef;--trip-dark:#394a52;--trip-accent:#c9dbe1;--trip-edge:#7d9ba4}
+#rakousko.trip-section{--trip-bg:#eff2e8;--trip-dark:#234438;--trip-accent:#d8eea3;--trip-edge:#83a47b}
+@media screen{
+  .trip-section{background:var(--trip-bg);border-top:6px solid var(--trip-edge);border-bottom:0;padding:clamp(2rem,4.5vw,4rem) 0 clamp(3rem,7vw,6rem)}
+  .trip-heading{background:var(--trip-dark);color:#fffdfa;border-radius:var(--radius);padding:clamp(1.3rem,4vw,3rem);border-left:clamp(6px,.8vw,10px) solid var(--trip-accent);margin-bottom:1.55rem}
+  .trip-heading h2{color:inherit;font-size:clamp(2.2rem,5.3vw,4.7rem);line-height:1.08;overflow-wrap:break-word}
+  .trip-heading .eyebrow{color:var(--trip-accent);margin:0 0 .65rem}
+  .trip-section .intro{margin-top:0}
+  .trip-section .intro+.photo-details{margin-top:1.5rem}
+  #vybaveni{border-top:6px solid var(--pine)}
+}
+@media screen and (max-width:640px){
+  .trip-heading{border-radius:14px;padding:1.15rem 1rem}
+  .trip-heading .eyebrow{font-size:.76rem;line-height:1.45}
+}
+</style>
 </head>
 <body>
   <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -259,9 +278,11 @@ footer a {color:inherit}
 </header>
 
   <main id="obsah">
-    <section id="bielatal" class="section"><div class="wrap">
-  <p class="eyebrow">Německo · jaro 2027 · termín podle počasí</p>
-  <h2>Jarní rozlezení v Bielatalu</h2>
+    <section id="bielatal" class="section trip-section"><div class="wrap">
+  <div class="trip-heading">
+    <p class="eyebrow">Německo · jaro 2027 · termín podle počasí</p>
+    <h2>Jarní rozlezení v Bielatalu</h2>
+  </div>
   <p class="intro">Rád bych na začátku sezóny vyrazil na jednodenní rozlezení do Saského Švýcarska, konkrétně do východního Glasergrundu. Čekají nás tři pískovcové věže kousek od sebe, cesty od I do V a možnost připomenout si zakládání textilního jištění. Začneme na lehkých cestách a podle podmínek postupně přidáme na obtížnosti.</p>
   <div class="photo-details"><figure class="local-photo"><a class="photo photo-link" href="https://upload.wikimedia.org/wikipedia/commons/3/34/Bielatal_-_Wilde_Zacke.jpg"><img src="https://upload.wikimedia.org/wikipedia/commons/3/34/Bielatal_-_Wilde_Zacke.jpg" alt="Pískovcová věž Wilde Zacke v Glasergrundu" width="3456" height="4608" loading="lazy" decoding="async"></a><figcaption><strong>Wilde Zacke</strong><br><a href="https://commons.wikimedia.org/wiki/File:Bielatal_-_Wilde_Zacke.jpg">Paetz89</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure><figure class="local-photo"><a class="photo photo-link" href="https://upload.wikimedia.org/wikipedia/commons/d/dc/Bielatal_-_Glasergrundw%C3%A4chter.jpg"><img src="https://upload.wikimedia.org/wikipedia/commons/d/dc/Bielatal_-_Glasergrundw%C3%A4chter.jpg" alt="Pískovcová věž Glasergrundwächter v Glasergrundu" width="3216" height="4288" loading="lazy" decoding="async"></a><figcaption><strong>Glasergrundwächter</strong><br><a href="https://commons.wikimedia.org/wiki/File:Bielatal_-_Glasergrundw%C3%A4chter.jpg">Paetz89</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure></div>
   <div class="layout"><div class="panel"><dl class="facts">
@@ -286,9 +307,11 @@ footer a {color:inherit}
   <p class="notes">Další zdroje: <a href="https://lezec.cz/pruvodcx.php?key=17126">Lezec.cz – Glasergrund</a> · <a href="https://www.thecrag.com/en/climbing/germany/sachsische-schweiz/bielatal/area/232845798">theCrag – Östlicher Glasergrund</a> · <a href="https://www.daxensteiner.de/touren/">Daxensteiner – výjezdy</a> · <a href="https://www.dav-dresden.de/component/phocadownload/category/13-kletterfuehrer-johanniswacht?download=35%3Ae-bewertung-elbsandsteingebirge">DAV Dresden – hodnocení jištění</a>.</p>
 </div></section>
 
-    <section id="polsko" class="section"><div class="wrap">
-  <p class="eyebrow">Polsko · pátek 26. a sobota 27. března</p>
-  <h2>Rudawy a Sokoliki</h2>
+    <section id="polsko" class="section trip-section"><div class="wrap">
+  <div class="trip-heading">
+    <p class="eyebrow">Polsko · pátek 26. a sobota 27. března</p>
+    <h2>Rudawy a Sokoliki</h2>
+  </div>
   <p class="intro">V pátek bychom se rozlezli v Sokolikách. V sobotu buď zůstaneme v oblasti, nebo vybereme další sektor v Rudawách podle toho, kde bude skála suchá. Na žule si můžeme vybrat sportovně odjištěné linky i spáry na vlastní jištění.</p>
   <div class="layout">
     <figure class="local-photo panorama">
@@ -332,9 +355,11 @@ footer a {color:inherit}
   </div>
 </div></section>
 
-    <section id="rakousko" class="section"><div class="wrap">
-  <p class="eyebrow">Rakousko · červenec nebo srpen</p>
-  <h2>Hohe Wand</h2>
+    <section id="rakousko" class="section trip-section"><div class="wrap">
+  <div class="trip-heading">
+    <p class="eyebrow">Rakousko · červenec nebo srpen</p>
+    <h2>Hohe Wand</h2>
+  </div>
   <p class="intro">Navrhuju alespoň tři dny v červenci nebo srpnu. Termín bychom vybrali podle toho, komu kdy vyhovuje. Na místě si můžeme podle chuti domluvit ferratu, jednodélky, vícedélku nebo pěší výlet po náhorní plošině.</p>
   <div class="layout">
     <figure class="local-photo panorama">
